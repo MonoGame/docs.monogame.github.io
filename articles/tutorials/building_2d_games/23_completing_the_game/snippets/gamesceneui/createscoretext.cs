@@ -1,6 +1,6 @@
-private Gum.GueDeriving.TextRuntime CreateScoreText()
+private TextRuntime CreateScoreText()
 {
-    Gum.GueDeriving.TextRuntime text = new Gum.GueDeriving.TextRuntime();
+    TextRuntime text = new TextRuntime();
     text.Anchor(Gum.Wireframe.Anchor.TopLeft);
     text.WidthUnits = DimensionUnitType.RelativeToChildren;
     text.X = 20.0f;

@@ -7,5 +7,5 @@ public override void Draw(GameTime gameTime)
     Core.SpriteBatch.End();
     
     // Draw the Gum UI
-    Gum.GumService.Default.Draw();
+    GumService.Default.Draw();
 }
