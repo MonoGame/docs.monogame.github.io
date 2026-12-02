@@ -1,6 +1,6 @@
 private void InitializeUI()
 {
-    Gum.GumService.Default.Root.Children.Clear();
+    GumService.Default.Root.Children.Clear();
 
     CreatePausePanel();
 }

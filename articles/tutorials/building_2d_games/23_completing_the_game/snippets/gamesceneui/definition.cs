@@ -4,14 +4,15 @@ using Gum.Managers;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Audio;
 using Microsoft.Xna.Framework.Content;
+using MonoGameGum;
 using Gum.Forms.Controls;
-using Gum.GueDeriving;
+using MonoGameGum.GueDeriving;
 using MonoGameLibrary;
 using MonoGameLibrary.Graphics;
 
 namespace DungeonSlime.UI;
 
-public class GameSceneUI : Gum.GueDeriving.ContainerRuntime
+public class GameSceneUI : ContainerRuntime
 {
 
 }

@@ -10,7 +10,7 @@ private Panel CreatePausePanel(TextureAtlas atlas)
 
     TextureRegion backgroundRegion = atlas.GetRegion("panel-background");
 
-    Gum.GueDeriving.NineSliceRuntime background = new Gum.GueDeriving.NineSliceRuntime();
+    NineSliceRuntime background = new NineSliceRuntime();
     background.Dock(Gum.Wireframe.Dock.Fill);
     background.Texture = backgroundRegion.Texture;
     background.TextureAddress = TextureAddress.Custom;
@@ -20,7 +20,7 @@ private Panel CreatePausePanel(TextureAtlas atlas)
     background.TextureLeft = backgroundRegion.SourceRectangle.Left;
     panel.AddChild(background);
 
-    Gum.GueDeriving.TextRuntime text = new Gum.GueDeriving.TextRuntime();
+    TextRuntime text = new TextRuntime();
     text.Text = "PAUSED";
     text.UseCustomFont = true;
     text.CustomFontFile = "fonts/04b_30.fnt";

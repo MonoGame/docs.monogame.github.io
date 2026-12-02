@@ -9,14 +9,12 @@ private void CreatePausePanel()
     _pausePanel.IsVisible = false;
     _pausePanel.AddToRoot();
 
-    var background = new Gum.GueDeriving.RectangleRuntime();
-    background.IsFilled = true;
-    background.StrokeWidth = 0;
+    var background = new ColoredRectangleRuntime();
     background.Dock(Dock.Fill);
-    background.FillColor = Color.DarkBlue;
+    background.Color = Color.DarkBlue;
     _pausePanel.AddChild(background);
 
-    var textInstance = new Gum.GueDeriving.TextRuntime();
+    var textInstance = new TextRuntime();
     textInstance.Text = "PAUSED";
     textInstance.X = 10f;
     textInstance.Y = 10f;

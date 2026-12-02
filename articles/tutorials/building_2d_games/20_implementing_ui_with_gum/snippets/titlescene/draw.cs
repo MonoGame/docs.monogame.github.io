@@ -33,5 +33,5 @@ public override void Draw(GameTime gameTime)
         Core.SpriteBatch.End();
     }
 
-    Gum.GumService.Default.Draw();
+    GumService.Default.Draw();
 }

@@ -15,9 +15,9 @@ In this chapter you will:
 
 ## Chapter Video
 
-|<iframe style="max-width: 50%; aspect-ratio: 16 / 9; width: 100%;" src="https://www.youtube.com/embed/HdG-a7OFDeQ?si=i4knFHIw-NRdxuRO" title="Live Recording" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>|
-|:-:|
-|**Live Recording**|
+| <iframe style="max-width: 50%; aspect-ratio: 16 / 9; width: 100%;" src="https://www.youtube.com/embed/HdG-a7OFDeQ?si=i4knFHIw-NRdxuRO" title="Live Recording" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe> |
+| :-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
+|                                                                                                                      **Live Recording**                                                                                                                       |
 
 ## What Is a Class Library
 
@@ -27,14 +27,14 @@ The following diagrams show how this works:
 
 | ![Figure 4-1: This diagram displays the block for Game 1 on the left and Game 2 on the right.  In this example, when not using a class library, code for input, physics and audio systems is duplicated in both game projects.  If a bug is fixed in one system, the effort has to be replicated in the same system in the other game projects.](./images/without-class-library-diagram.svg) |
 | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
-|                       **Figure 4-1: This diagram displays the block for Game 1 on the left and Game 2 on the right.  In this example, when not using a class library, code for input, physics and audio systems is duplicated in both game projects.  If a bug is fixed in one system, the effort has to be replicated in the same system in the other game projects.**                        |
+|                       **Figure 4-1: This diagram displays the block for Game 1 on the left and Game 2 on the right. In this example, when not using a class library, code for input, physics and audio systems is duplicated in both game projects. If a bug is fixed in one system, the effort has to be replicated in the same system in the other game projects.**                        |
 
 | ![Figure 4-2: This diagram displays a block for a class library containing common modules at the top, which are then shared between the two game projects below.  If a bug is found in a module, fixing the bug will fix it across all game projects that use the class library.](./images/with-class-library-diagram.svg) |
 | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
-|                     **Figure 4-2: This diagram displays a block for a class library containing common modules at the top, which are then shared between the two game projects below.  If a bug is found in a module, fixing the bug will fix it across all game projects that use the class library.**                      |
+|                     **Figure 4-2: This diagram displays a block for a class library containing common modules at the top, which are then shared between the two game projects below. If a bug is found in a module, fixing the bug will fix it across all game projects that use the class library.**                      |
 
 > [!NOTE]
-> A class library is a project type that compiles into a [Dynamic Link Library](https://learn.microsoft.com/en-us/windows/win32/dlls/dynamic-link-libraries) (DLL) instead of an executable.  It contains reusable code that can be referenced by other projects, making it perfect for sharing common functionality across multiple games.
+> A class library is a project type that compiles into a [Dynamic Link Library](https://learn.microsoft.com/en-us/windows/win32/dlls/dynamic-link-libraries) (DLL) instead of an executable. It contains reusable code that can be referenced by other projects, making it perfect for sharing common functionality across multiple games.
 
 ## Why Create a Class Library?
 
@@ -49,7 +49,7 @@ As your library grows, you will accumulate a personal collection of well-tested 
 
 ## Adding the Class Library
 
-MonoGame offers the *MonoGame Game Library* project template to add a new class library project that is configured with the correct MonoGame framework references.  Using this template saves time and ensures compatibility with MonoGame projects.  
+MonoGame offers the _MonoGame Game Library_ project template to add a new class library project that is configured with the correct MonoGame framework references. Using this template saves time and ensures compatibility with MonoGame projects.
 
 To use the template to add the class library, perform the following based on which development environment you are using:
 
@@ -57,7 +57,7 @@ To use the template to add the class library, perform the following based on whi
 
 To add the class library using the MonoGame Game Library project template in Visual Studio Code, perform the following:
 
-1. Open the *Command Palette* using `CTRL+SHIFT+P` (`CMD+SHIFT+P` on macOS).
+1. Open the _Command Palette_ using `CTRL+SHIFT+P` (`CMD+SHIFT+P` on macOS).
 2. Enter `.NET New Project` and choose that command.
 3. Enter `MonoGame Game Library` as the search term, then choose that template.
 4. Name the project `MonoGameLibrary`.
@@ -71,7 +71,7 @@ To add the class library using the MonoGame Game Library project template in Vis
 
 To add the class library using the MonoGame Game Library project template in Visual Studio 2022, perform the following:
 
-1. Right-click the *DungeonSlime* solution in the Solution Explorer panel.
+1. Right-click the _DungeonSlime_ solution in the Solution Explorer panel.
 2. Choose Add > New Project from the context menu.
 3. Enter "MonoGame Game Library" in the search box, select that template, then click Next.
 4. Name the project "MonoGameLibrary".
@@ -82,71 +82,71 @@ To add the class library using the MonoGame Game Library project template in Vis
 
 To add the class library using the MonoGame Game Library project template with the dotnet CLI, perform the following:
 
-1. Open a new Command Prompt or Terminal window in the same folder as the *DungeonSlime.sln* solution file.
+1. Open a new Command Prompt or Terminal window in the same folder as the _DungeonSlime.sln_ solution file.
 2. Enter the command `dotnet new mglib -n MonoGameLibrary` to create the project, placing it in a folder next to your game project.
-3. Enter the command `dotnet sln DungeonSlime.sln add ./MonoGameLibrary/MonoGameLibrary.csproj` to add the newly created class library project to the *DungeonSlime.sln* solution file.
+3. Enter the command `dotnet sln DungeonSlime.sln add ./MonoGameLibrary/MonoGameLibrary.csproj` to add the newly created class library project to the _DungeonSlime.sln_ solution file.
 
 ---
 
 ## Adding a Reference To The Class Library
 
-Now that the game library project has been created, a reference to it needs to be added in our game project.  Without adding a reference, our game project will be unaware of anything we add to the class library.  To do this, perform the following based on which development environment you are using:
+Now that the game library project has been created, a reference to it needs to be added in our game project. Without adding a reference, our game project will be unaware of anything we add to the class library. To do this, perform the following based on which development environment you are using:
 
 ### [Visual Studio Code](#tab/vscode)
 
 To add the game library project as a reference to the game project in Visual Studio Code:
 
-1. In the *Explorer* panel, right-click the `DungeonSlime.csproj` file.
+1. In the _Explorer_ panel, right-click the `DungeonSlime.DesktopGL.csproj` file.
 2. Choose `Add Project Reference` from the context menu.
 3. Choose `MonoGameLibrary` from the available options.
 
-| ![Figure 4-3: Adding a project reference from the DungeonSlime.csproj file in Visual Studio Code](./images/add-project-reference.png) |
-| :-------------------------------------------------------------------------------------------------------------------------------: |
-|                        **Figure 4-3: Adding a project reference from the DungeonSlime.csproj file in Visual Studio Code**                         |
+| ![Figure 4-3: Adding a project reference from the DungeonSlime.DesktopGL.csproj file in Visual Studio Code](./images/add-project-reference-empty-game.png) |
+| :--------------------------------------------------------------------------------------------------------------------------------------------------------: |
+|                             **Figure 4-3: Adding a project reference from the DungeonSlime.csproj file in Visual Studio Code**                             |
 
 > [!TIP]
 > The project commands in VSCode are provided by the C# Dev Kit extension that was installed in [Chapter 02](../02_getting_started/index.md#install-the-c-dev-kit-extension). If you do not see C#-specific commands when right-clicking the `.csproj` file, make sure the project folder is open in VSCode and give C# Dev Kit a moment to finish loading the workspace.
 >
-> Depending on your version of the extension, you may also see related information in the *C# Project Details* view.
+> Depending on your version of the extension, you may also see related information in the _C# Project Details_ view.
 
 ### [Visual Studio 2022](#tab/vs2022)
 
 To add the game library project as a reference to the game project in Visual Studio 2022:
 
-1. In the Solution Explorer panel, right-click the *DungeonSlime* project.
+1. In the Solution Explorer panel, right-click the _DungeonSlime_ project.
 2. Select Add > Project Reference from the context menu.
-3. Check the box for the *MonoGameLibrary* project.
+3. Check the box for the _MonoGameLibrary_ project.
 4. Click Ok.
 
 ### [dotnet CLI](#tab/dotnetcli)
 
 To add the game library project as a reference to the game project with the dotnet CLI:
 
-1. Open a new Command Prompt or Terminal window in the same folder as the *DungeonSlime.csproj* C# project file.
-2. Enter the command `dotnet add ./DungeonSlime.csproj reference ../MonoGameLibrary/MonoGameLibrary.csproj`.  This will add the *MonoGameLibrary* reference to the *DungeonSlime* game project.
+1. Open a new Command Prompt or Terminal window in the same folder as the _DungeonSlime.DesktopGL.csproj_ C# project file.
+2. Enter the command `dotnet add ./DungeonSlime.DesktopGL.csproj reference ../MonoGameLibrary/MonoGameLibrary.csproj`. This will add the _MonoGameLibrary_ reference to the _DungeonSlime_ game project.
 
 ---
 
 ### Clean Up
 
-When using the *MonoGame Game Library* project template, the generated project contains file similar to a standard MonoGame game project, including a *dotnet-tools.json* manifest file, a *Content.mgcb* file, and a `Game1.cs` file.  For the purposes of this tutorial, we will not need these.   To clean these up, locate the following in the *MonoGameLibrary* project folder and delete them:
+When using the _MonoGame Game Library_ project template, the generated project contains file similar to a standard MonoGame game project, including a _dotnet-tools.json_ manifest file, a _Content.mgcb_ file, and a `Game1.cs` file. For the purposes of this tutorial, we will not need these. To clean these up, locate the following in the _MonoGameLibrary_ project folder and delete them:
 
-1. The *.config/* folder.
-2. The *Content/* folder
+1. The _.config/_ folder.
+2. The _Content/_ folder
 3. The `Game1.cs` file.
 
 > [!TIP]
-> These files are needed in more advanced scenarios, such as creating a central code base for game logic that is referenced by other projects, each targeting different platforms such as desktop, mobile, and console.  Creating a project structure of this type is out of scope for this tutorial.  
+> These files are needed in more advanced scenarios, such as creating a central code base for game logic that is referenced by other projects, each targeting different platforms such as desktop, mobile, and console. Creating a project structure of this type is out of scope for this tutorial.
 >
 > If you would like more information on this, Simon Jackson has written the article [Going cross-platform with MonoGame](https://darkgenesis.zenithmoon.com/going-cross-platform-with-monogame.html) which covers this in more detail.
 >
-> Also the `2D StartKit` and `2D Blank StartKit` templates provide you with a richer startup project targeting all platforms, using a common Class Library to reuse code across them all.  Although we recommend completing this tutorial first before tackling that beast.
+> Also the `2D StartKit` and `2D Blank StartKit` templates provide you with a richer startup project targeting all platforms, using a common Class Library to reuse code across them all. Although we recommend completing this tutorial first before tackling that beast.
 
 ## Creating Our First Library Module
 
-We will create a class for our library called `Core`.  This class will extend the MonoGame [**Game**](xref:Microsoft.Xna.Framework.Game) class and provide a starting point for game development with a few common built-in functionalities. Creating this will also allow us to confirm that our class library reference setup is correct.
+We will create a class for our library called `Core`. This class will extend the MonoGame [**Game**](xref:Microsoft.Xna.Framework.Game) class and provide a starting point for game development with a few common built-in functionalities. Creating this will also allow us to confirm that our class library reference setup is correct.
 
-Create a new file called `Core.cs` in the *MonoGameLibrary* project and add the following code:
+Create a new file called `Core.cs` in the _MonoGameLibrary_ project and add the following code:
 
 [!code-csharp[](./snippets/core.cs)]
 
@@ -169,23 +169,23 @@ This approach provides a consistent foundation for all our games, handling commo
 
 ## Updating Our Game to Use the Core Class
 
-Now that we have our `Core` class, we can modify our game project to use it.  Doing this will also help ensure that the project references were setup correctly.
+Now that we have our `Core` class, we can modify our game project to use it. Doing this will also help ensure that the project references were setup correctly.
 
 Open the `Game1.cs` file and make the following changes:
 
-[!code-csharp[](./snippets/game1.cs?highlight=4,8,10,22-25)]
+[!code-csharp[](./snippets/game1.cs?highlight=4,13-16,25-28)]
 
 The key changes made here are:
 
-1. Added `using MonoGameLibrary;` directive to reference our library.
+1. Added `using MonoGameLibrary;` directive to reference our new class library.
 1. Removed the [**GraphicsDeviceManager**](xref:Microsoft.Xna.Framework.GraphicsDeviceManager) and [**SpriteBatch**](xref:Microsoft.Xna.Framework.Graphics.SpriteBatch) fields; these are now supplied through the `Core` class.
 1. Changed `Game1` class to inherit from `Core` instead of `Game`.
 1. Updated the constructor to call the `Core` base constructor with our game configuration.
 
-Running the game now will show the same window as before, only now it is at a 1280x720 resolution as per the configuration and it is using the `Core` class from our library.  This may not seem like a big change visually, but it demonstrates how our library can simplify and standardize game initializations.
+Running the game now will show the same window as before, only now the game is at a 1280x720 resolution (defined by the `Game1` constructor), and it is using the `Core` class from our library. This may not seem like a big change visually, but it demonstrates how our library can simplify and standardize game initializations.
 
 > [!NOTE]
-> If you get any additional prompts when starting the project, simply accept the defaults.  Adding the Game Library gives the compiler more projects to choose from when starting the project, however, we can only "run" the Game Project, libraries are not executables.
+> If you get any additional prompts when starting the project, simply accept the defaults. Adding the `MonoGameLibrary` gives the compiler more projects to choose from when starting the project, but we can only "run" the Game Project. Class libraries like the `MonoGameLibrary` are not executables.
 
 | ![Figure 4-4: The game window at 1280x720 with the title Dungeon Slime](./images/game-window.png) |
 | :-----------------------------------------------------------------------------------------------: |
@@ -194,9 +194,9 @@ Running the game now will show the same window as before, only now it is at a 12
 > [!IMPORTANT]
 > If you receive an error stating the following:
 >
-> *The type or namespace name 'Core' could not be found (are you missing a using directive or an assembly reference?)*
+> _The type or namespace name 'Core' could not be found (are you missing a using directive or an assembly reference?)_
 >
-> This means either you forgot to add the `using MonoGameLibrary;` using directive to the top of the `Game1.cs` class file, or you did not add the project reference correctly.  Ensure that the project reference was added correctly by revisiting the [Add a Reference to the Class Library](#adding-a-reference-to-the-class-library) section above and that you added the using directive.
+> This means either you forgot to add the `using MonoGameLibrary;` using directive to the top of the `Game1.cs` class file, or you did not add the project reference correctly. Ensure that the project reference was added correctly by revisiting the [Add a Reference to the Class Library](#adding-a-reference-to-the-class-library) section above and that you added the using directive.
 
 ## Conclusion
 
@@ -217,22 +217,23 @@ In the next chapter, we will learn about the Content Pipeline and how to load ga
 
 1. What are the main benefits of using a class library for game development?
 
-    :::question-answer
-    The main benefits are:
-    - **Reusability**: Code can be easily shared between different game projects
-    - **Organization**: Separates reusable code from game-specific code
-    - **Maintainability**: Changes to shared code benefit all games using the library
-    - **Testing**: Library code can be tested independently of specific games
-    :::
+   :::question-answer
+   The main benefits are:
+   - **Reusability**: Code can be easily shared between different game projects
+   - **Organization**: Separates reusable code from game-specific code
+   - **Maintainability**: Changes to shared code benefit all games using the library
+   - **Testing**: Library code can be tested independently of specific games
+     :::
 
 2. Why should you use the MonoGame Game Library template instead of a standard class library template?
 
-    :::question-answer
-    The MonoGame Game Library template automatically configures the correct MonoGame framework references and ensures compatibility with MonoGame projects, saving time and preventing potential setup issues.
-    :::
+   :::question-answer
+   The MonoGame Game Library template automatically configures the correct MonoGame framework references and ensures compatibility with MonoGame projects, saving time and preventing potential setup issues.
+   :::
 
 3. What happens if you do not add a reference to your class library in your game project?
 
-    :::question-answer
-    > Without adding a reference, your game project will be unaware of any code in the class library. You will not be able to use any of the classes or components from the library in your game.
-    :::
+   :::question-answer
+
+   > Without adding a reference, your game project will be unaware of any code in the class library. You will not be able to use any of the classes or components from the library in your game.
+   > :::

@@ -2,7 +2,7 @@ private void InitializeUI()
 {
     // Clear out any previous UI element incase we came here
     // from a different scene.
-    Gum.GumService.Default.Root.Children.Clear();
+    GumService.Default.Root.Children.Clear();
 
     // Create the game scene ui instance.
     _ui = new GameSceneUI();

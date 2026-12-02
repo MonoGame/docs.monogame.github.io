@@ -5,7 +5,7 @@ private void CreateOptionsPanel()
     _optionsPanel.IsVisible = false;
     _optionsPanel.AddToRoot();
 
-    var optionsText = new Gum.GueDeriving.TextRuntime();
+    var optionsText = new TextRuntime();
     optionsText.X = 10;
     optionsText.Y = 10;
     optionsText.Text = "OPTIONS";

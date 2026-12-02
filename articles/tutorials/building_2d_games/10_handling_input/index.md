@@ -66,7 +66,7 @@ Unlike keyboard input which uses [**IsKeyDown(Keys)**](xref:Microsoft.Xna.Framew
 - [**ButtonState.Pressed**](xref:Microsoft.Xna.Framework.Input.ButtonState): The button is being held down.
 - [**ButtonState.Released**](xref:Microsoft.Xna.Framework.Input.ButtonState): The button is not being pressed.
 
-For example, if we wanted to see if the left mouse button is down, you could use the following:
+For example, if we wanted to see if the left mouse button is down, you could use the following
 
 [!code-csharp[](./snippets/mousestate.cs)]
 
@@ -76,14 +76,14 @@ Gamepads are often used as a primary input for a game or an alternative for keyb
 
 ### GamePadState Struct
 
-The [**GamePadState**](xref:Microsoft.Xna.Framework.Input.GamePadState) struct and properties that can be used to get the state of the buttons, DPad, triggers, and thumbsticks:
+The [**GamePadState**](xref:Microsoft.Xna.Framework.Input.GamePadState) struct and properties that can be used to get the state of the buttons, dpad, triggers, and thumbsticks:
 
 | Property                                                                       | Type                                                                            | Description                                                                                                                                                                                                                        |
 |--------------------------------------------------------------------------------|---------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | [**Buttons**](xref:Microsoft.Xna.Framework.Input.GamePadState.Buttons)         | [**GamePadButtons**](xref:Microsoft.Xna.Framework.Input.GamePadButtons)         | Returns a struct that identifies which buttons on the controller are pressed.                                                                                                                                                      |
 | [**DPad**](xref:Microsoft.Xna.Framework.Input.GamePadState.DPad)               | [**GamePadDPad**](xref:Microsoft.Xna.Framework.Input.GamePadDPad)               | Returns a struct that identifies which directions on the DPad are pressed.                                                                                                                                                         |
 | [**IsConnected**](xref:Microsoft.Xna.Framework.Input.GamePadState.IsConnected) | `bool`                                                                          | Returns a value that indicates whether the controller is connected.                                                                                                                                                                |
-| [**ThumbSticks**](xref:Microsoft.Xna.Framework.Input.GamePadState.ThumbSticks) | [**GamePadThumbSticks**](xref:Microsoft.Xna.Framework.Input.GamePadThumbSticks) | Returns a struct that contains the direction of each thumbstick.  Each thumbstick (left and right) are represented as a [**Vector2**](xref:Microsoft.Xna.Framework.Vector2) value between `-1.0f` and `1.0f` for the x- and y-axes. |
+| [**ThumbSticks**](xref:Microsoft.Xna.Framework.Input.GamePadState.ThumbSticks) | [**GamePadThumbSticks**](xref:Microsoft.Xna.Framework.Input.GamePadThumbSticks) | Returns a struct that contains the direction of each thumbstick.  Each thumbstick (left and right) are represented as a [**Vector2**](xref:Microsoft.Xna.Framework.Vector2) value between `-1.0f` and `1.0` for the x- and y-axes. |
 | [**Triggers**](xref:Microsoft.Xna.Framework.Input.GamePadState.Triggers)       | [**GamePadTriggers**](xref:Microsoft.Xna.Framework.Input.GamePadTriggers)       | Returns a struct that contains the value of each trigger. Each trigger (left and right) are represented as a `float` value between `0.0f`, meaning not pressed, and `1.0f`, meaning fully pressed.                                 |
 
 #### Buttons
@@ -105,7 +105,7 @@ The [**GamePadState.Buttons**](xref:Microsoft.Xna.Framework.Input.GamePadState.B
 | [**Y**](xref:Microsoft.Xna.Framework.Input.GamePadButtons.Y)                         | [**ButtonState**](xref:Microsoft.Xna.Framework.Input.ButtonState) | Returns the state of the Y button             |
 
 > [!NOTE]
-> Recall from [Chapter 01](../01_what_is_monogame/index.md) that MonoGame is an implementation of the XNA API.  Since XNA was originally created for making games on Windows PC and Xbox 360, the names of the gamepad buttons match those of an Xbox 360 controller.
+> Recall from [Chapter 01](../01_what_is_monogame/index.md) that MonoGame is a implementation the XNA API.  Since XNA was originally created for making games on Windows PC and Xbox 360, the names of the gamepad buttons match those of an Xbox 360 controller.
 >
 > The [**BigButton**](xref:Microsoft.Xna.Framework.Input.GamePadButtons.BigButton) refers to the large, centrally located button on special Xbox 360 controllers created for games like "Scene It?" - this button is not present on standard controllers and is not mapped to any button on modern controllers. It remains in the API for backward compatibility with XNA.
 >
@@ -113,7 +113,7 @@ The [**GamePadState.Buttons**](xref:Microsoft.Xna.Framework.Input.GamePadState.B
 > | :--------------------------------------------------------- | :------------------------------------------------------- |
 > | Xbox                                                       |                                                          |
 > | ![Front Of Controller](./images/xbox-controller-front.svg) | ![Back Of Controller](./images/xbox-controller-back.svg) |
-> | PlayStation                                                |                                                          |
+> | Playstation                                                |                                                          |
 > | ![Front Of Controller](./images/ps-controller-front.svg)   | ![Back Of Controller](./images/ps-controller-back.svg)   |
 
 Like with the [mouse input](#mousestate-struct), each of these buttons are represented by a [**ButtonState**](xref:Microsoft.Xna.Framework.Input.ButtonState) enum value.  For instance, if you wanted to check if the A button is being pressed you could do the following:
@@ -121,7 +121,7 @@ Like with the [mouse input](#mousestate-struct), each of these buttons are repre
 [!code-csharp[](./snippets/gamepadstate.cs)]
 
 > [!NOTE]
-> You may notice however, that the GamePadState also requires a controller index, as more than one can be connected at the same time. The latest Xbox console, for instance, can support up to 8 controllers at a time, for this reason you need to specify which controller you are listening for.  Additionally, if you want ANY controller to start your game, you will need to loop through all possible controllers each frame until the first one "picks up".
+> You may notice however, that the GamePadState also requires a controller index, as more than one can be connected at the same time. The latest Xbox console for instance can support up to 8 controllers at a time, for this reason you need to specify which controller you are listening for.  Additionally, if you want ANY controller to start your game, you will need to loop through all possible controllers each frame until the first one "picks up".
 
 #### DPad
 
@@ -132,7 +132,7 @@ The [**DPad**](xref:Microsoft.Xna.Framework.Input.GamePadState.DPad)  property r
 | [**Down**](xref:Microsoft.Xna.Framework.Input.GamePadDPad.Down)  | [**ButtonState**](xref:Microsoft.Xna.Framework.Input.ButtonState) | Returns the state of the DPad Down button.  |
 | [**Left**](xref:Microsoft.Xna.Framework.Input.GamePadDPad.Down)  | [**ButtonState**](xref:Microsoft.Xna.Framework.Input.ButtonState) | Returns the state of the DPad Left button.  |
 | [**Right**](xref:Microsoft.Xna.Framework.Input.GamePadDPad.Down) | [**ButtonState**](xref:Microsoft.Xna.Framework.Input.ButtonState) | Returns the state of the DPad Right button. |
-| [**Up**](xref:Microsoft.Xna.Framework.Input.GamePadDPad.Down)    | [**ButtonState**](xref:Microsoft.Xna.Framework.Input.ButtonState) | Returns the state of the DPad Up button.    |
+| [**Up**](xref:Microsoft.Xna.Framework.Input.GamePadDPad.Down)    | [**ButtonState**](xref:Microsoft.Xna.Framework.Input.ButtonState) | Returns the state of the DPad Up Button.    |
 
 Like with the [Buttons](#buttons), these also return a [**ButtonState**](xref:Microsoft.Xna.Framework.Input.ButtonState) enum value to represent the state of the DPad button.  For instance, if you wanted to check if the DPad up button is being pressed, you could do the following:
 
@@ -168,7 +168,7 @@ The [**Triggers**](xref:Microsoft.Xna.Framework.Input.GamePadState.Triggers) pro
 | Property                                                              | Type    | Description                    |
 |-----------------------------------------------------------------------|---------|--------------------------------|
 | [**Left**](xref:Microsoft.Xna.Framework.Input.GamePadTriggers.Left)   | `float` | The value of the left trigger. |
-| [**Right**](xref:Microsoft.Xna.Framework.Input.GamePadTriggers.Right) | `float` | The value of the right trigger. |
+| [**Right**](xref:Microsoft.Xna.Framework.Input.GamePadTriggers.Right) | `float` | The value of the left trigger. |
 
 The trigger values are represented as a float value between `0.0f` (not pressed) to `1.0f` (fully pressed). The triggers on a gamepad, however, can be either *analog* or *digital* depending on the gamepad manufacturer.  For gamepads with *digital* triggers, the value will always be either `0.0f` or `1.0f`, as a digital trigger does not register values in between based on the amount of pressure applied to the trigger.  
 
@@ -321,7 +321,7 @@ The following is an example of using a gesture to detect horizontal and vertical
 [!code-csharp[](./snippets/gestures.cs)]
 
 > [!IMPORTANT]
-> Notice above that we use a `while` loop with [**TouchPanel.IsGestureAvailable**](xref:Microsoft.Xna.Framework.Input.Touch.TouchPanel.IsGestureAvailable) as the condition for the loop.  The reason we do this is because when a user performs a gesture, such as a horizontal drag across the screen, very quickly, what can often occur is a series of multiple small drag gestures are registered and queued.  
+> Notice above that we use a `while` loop with [**TouchPanel.IsGestureAvailable**](xref:Microsoft.Xna.Framework.Input.Touch.TouchPanel.IsGestureAvailable) as the condition for the loop.  The reason we do this is because when a user performs a gesture, such as a horizontal drag across the screen, very quickly, what can often occurs is a series of multiple small drag gestures are registered and queued.  
 >
 > Each time [**TouchPanel.ReadGesture**](xref:Microsoft.Xna.Framework.Input.Touch.TouchPanel.ReadGesture) is called, it will dequeue the next gesture.  So to ensure that we handle the complete gesture, we loop the gesture queue until there are none left.
 
@@ -332,7 +332,7 @@ For our game, we are going to implement keyboard and gamepad controls based on t
 | Keyboard Input            | Gamepad Input                               | Description                          |
 |---------------------------|---------------------------------------------|--------------------------------------|
 | [Keys.W] and [Keys.Up]    | [Thumbstick.Left.Y] and [Buttons.DPadUp]    | Moves the slime up the screen.       |
-| [Keys.S] and [Keys.Down]  | [Thumbstick.Left.Y] and [Buttons.DPadDown]  | Moves the slime down the screen.      |
+| [Keys.S] and [Keys.Down]  | [Thumbstick.Left.Y] and [Buttons.DPadDown]  | Moves the slime down the screen      |
 | [Keys.A] and [Keys.Left]  | [Thumbstick.Left.X] and [Buttons.DPadLeft]  | Moves the slime left on the screen.  |
 | [Keys.D] and [Keys.Right] | [Thumbstick.Left.X] and [Buttons.DPadRight] | Moves the slime right on the screen. |
 | [Keys.Space]              | [Buttons.A]                                 | Increased the speed of the slime.    |
@@ -346,7 +346,7 @@ The key changes made here are:
 1. The `_slimePosition` field was added to track the position of the slime as it moves.
 2. The `MOVEMENT_SPEED` constant was added to use as the base multiplier for the movement speed.
 3. The `CheckKeyboardInput` method was added which checks for input from the keyboard based on the input table above and moves the slime based on the keyboard input detected.
-4. The `CheckGamePadInput` method was added which checks for input from the gamepad based on the input table above and moves the slime based on the gamepad input detected.
+4. The `CheckGamePadInput` method was added which checks for input from the gamepad based on the input table above and moves the slime based the gamepad input detected.
 
     > [!NOTE]
     > The gamepad implementation includes a priority system for directional input.  The code prioritizes the analog thumbstick values over the digital DPad buttons.  This design choice provides players with more nuanced control, as analog inputs allow for a variable movement speed based on how far the thumbstick is pushed, while DPad buttons only provide on/off input states. The code first checks if either thumbstick axis has a non-zero value, and only falls back to DPad input when the thumbstick is centered.
