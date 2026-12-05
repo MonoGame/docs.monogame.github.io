@@ -171,7 +171,7 @@ This approach provides a consistent foundation for all our games, handling commo
 
 Now that we have our `Core` class, we can modify our game project to use it. Doing this will also help ensure that the project references were setup correctly.
 
-Open the `Game1.cs` file and make the following changes:
+In the **DungeonSlime** directory, open the `Source\Game1.cs` file and make the following changes:
 
 [!code-csharp[](./snippets/game1.cs?highlight=4,13-16,25-28)]
 
