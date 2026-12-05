@@ -3,13 +3,13 @@ title: "Chapter 05: Content Pipeline"
 description: Learn the advantages of using the Content Pipeline to load assets and go through the processes involved in loading your first asset
 ---
 
-Every game has assets: images to represent the visual graphics to players, audio to provide sound effects and background music, fonts to render text with, and much more.  These assets start out as raw files (e.g. *.png* image files or *.mp3* audio files), which you will need to load into the game to use.
+Every game has assets: images to represent the visual graphics to players, audio to provide sound effects and background music, fonts to render text with, and much more.  These assets start out as raw files (e.g. `.png` image files or `.mp3` audio files), which you will need to load into the game to use.
 
 ## Chapter Video
 
-|<iframe style="max-width: 50%; aspect-ratio: 16 / 9; width: 100%;" src="https://www.youtube.com/embed/7Q9xZScrrCg?si=xicd9mSs3d90YzvK" title="Live Recording" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>|
-|:-:|
-|**Live Recording**|
+| <iframe style="max-width: 50%; aspect-ratio: 16 / 9; width: 100%;" src="https://www.youtube.com/embed/7Q9xZScrrCg?si=xicd9mSs3d90YzvK" title="Live Recording" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe> |
+| :-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
+|                                                                                                                      **Live Recording**                                                                                                                       |
 
 ## Loading Assets
 
@@ -27,37 +27,37 @@ For instance, to load an image file directly at runtime, you would need to:
 On the other side of the coin, MonoGame offers the **Content Pipeline**; a workflow for managing assets. The workflow is made up of a set of tools and utilities that are automatically added by default when you create a new MonoGame project using the MonoGame project templates. To use this workflow, you need to:
 
 1. Add the asset file to your Content project.
-1. Configure the *MonoGame Content Builder* console application to compile your asset file.
-1. Perform a project build. This will cause the *MonoGame Content Builder* application to compile the assets defined in the content project, optimized for the target platform, and automatically copy them to the game project build folder.
+1. Configure the **MonoGame Content Builder** console application to compile your asset file.
+1. Perform a project build. This will cause the **MonoGame Content Builder** application to compile the assets defined in the content project, optimized for the target platform, and automatically copy them to the game project build folder.
 1. Load the compiled asset at runtime using the [**ContentManager**](xref:Microsoft.Xna.Framework.Content.ContentManager).
 
 You also get the benefit of the assets being pre-processed and compiled to an optimized format for the target platform. For instance, image files can be compiled using [DXT compression](https://en.wikipedia.org/wiki/S3\_Texture\_Compression), which is a format that is understood by GPUs without needing to be decompressed first, reducing the memory footprint.
 
 > [!NOTE]
-> For more information on the benefits of compiling assets and what optimizations it can offer, see the [Content Pipeline](../../../../getting_started/content_pipeline/index.md) documentation.
+> For more information on the benefits of compiling assets and what optimizations it can offer, see the [Content Pipeline](../../../getting_started/content_pipeline/index.md) documentation.
 
 For this tutorial series, we are going to focus on using the content pipeline workflow to load assets.  Doing this will allow you, as the developer, to get accustomed to using the content pipeline tools, and also give the benefits of having assets pre-compiled to optimized formats.
 
 ## The MonoGame Content Builder
 
-At the center of the content pipeline workflow is the *MonoGame Content Builder*: a simple console application for importing, decompressing, and managing your game's assets.
+At the center of the content pipeline workflow is the **MonoGame Content Builder**: a simple console application for importing, compressing, and managing your game's assets.
 
-This tutorial gives you step-by-step instructions for using the Content Builder to manage the assets for Dungeon Slime. For more information on the *MonoGame Content Builder* in general, see the [Content Builder](../../../../getting_started/content_pipeline/content_builder/index.md) documentation.
+This tutorial gives you step-by-step instructions for using the Content Builder to manage the assets for Dungeon Slime. For more information on the **MonoGame Content Builder** in general, see the [Content Builder](../../../getting_started/content_pipeline/content_builder/index.md) documentation.
 
 ### Creating Folders to Organize Content
 
-Organizing your game assets into folders helps keep your content project manageable as it grows. For this tutorial, we'll create all of our folders inside the `Content\Assets` folder that comes with the *MonoGame Empty Project* template. We'll start by creating an `images` folder to hold the image assets we will add to the game throughout this tutorial series.
+Organizing your game assets into folders helps keep your content project manageable as it grows. For this tutorial, we'll create all of our folders inside the `Content\Assets` folder that comes with the **MonoGame Empty Project** template. We'll start by creating an `images` folder to hold the image assets we will add to the game throughout this tutorial series.
 
-1. In the VSCode *Explorer* pane, navigate to the `Content\Assets` folder inside the `DungeonSlime` directory.
-1. Right-click the `Assets` folder and select *New folder...*.
+1. In the VSCode **Explorer** pane, navigate to the `Content\Assets` folder inside the `DungeonSlime` directory.
+1. Right-click the `Assets` folder and select **New folder...**.
 1. Name the new folder `images` and press **Enter**.
 1. (Optional) Delete the `readme.txt` file inside the `Assets` folder.
 
 When you're done, your directory structure should look like the following image:
 
 | ![**Figure 5-1: Content Builder Assets Directory**](./images/asset-directory-structure.png) |
-| :-------------------------------------------------: |
-| **Figure 5-1: Content Builder Assets Directory** |
+| :-----------------------------------------------------------------------------------------: |
+|                      **Figure 5-1: Content Builder Assets Directory**                       |
 
 
 ### Adding Your First Asset
@@ -71,20 +71,23 @@ Now that we have a folder structure, we can add our first image asset to the pro
     |          **Figure 5-2: MonoGame Horizontal Logo**          |
 
 2. Copy `logo.png` from where you saved it.
-3. Paste `logo.png` into the `Assets\images` directory we created in the previous section.
+3. Paste `logo.png` into the `Content\Assets\images` directory we created in the previous section.
 
 ### Configuring the Content Builder
 
-Next, we need to configure the Content Builder application to build the MonoGame logo into your game. To do this, we'll edit the `Builder.cs` file that comes with the *MonoGame Empty Project* template. `Builder.cs` is our main mechanism for telling the Content Builder what content to build and how to build it.
+Next, we need to configure the Content Builder application to build the MonoGame logo into your game. To do this, we'll edit the `Builder.cs` file that comes with the **MonoGame Empty Project** template. `Builder.cs` is our main mechanism for telling the Content Builder what content to build and how to build it.
 
 1. Navigate to the `Content\Builder\` directory.
 2. Open `Builder.cs`.
 3. In `Builder.cs`, find the `GetContentCollection()` method.
-4. Add the following code to `GetContentCollection()`:
+4. Replace the code in `GetContentCollection()` with the following code:
 
-[!code-csharp[](./snippets/builder.cs?highlight=7)]
+[!code-csharp[](./snippets/builder.cs?highlight=8)]
 
 This code tells the Content Builder to import all PNG images from the `images` folder into your game project. When you build your game, any PNG images in the `images` folder are converted to the `.xnb` format and built into your game's build directory, where they can be ingested by the [ContentManager](xref:Microsoft.Xna.Framework.Content.ContentManager).
+
+> [!NOTE]
+> You can include all compatible files in the Assets directory by using the universal wildcard: `content.Include<WildcardRule>(*)`. However, we recommend sorting your assets into individual directories and specifying directories and file types in your calls to `Include()`, as in the example above. This way, you can keep your assets organized, improve debugging, specify which files should be copied and which should be compressed, and have greater control over the importers and processors used to build your assets.
 
 ## Understanding the Content Pipeline Workflow
 
@@ -98,13 +101,6 @@ Now that we have added our first asset, we can take a moment to understand what 
    2. Copies the compiled `.xnb` files from the Content project's build folder to your game project's build folder.
 4. At runtime, you load the compiled assets using the [ContentManager](xref:Microsoft.Xna.Framework.Content.ContentManager).
 
-<!-- TODO: Fix the diagram to show the Content Builder instead of the MGCB Editor stuff -->
-<!-- The following diagram demonstrates this workflow: -->
-<!---->
-<!-- | ![Figure 5-7: MonoGame Content Pipeline Workflow diagram showing the process flow from source files (Images, Audio, Fonts, Effects, Models) through the MGCB Editor to generate the Content.mgcb file, which is then processed by MonoGame.Content.Builder.Tasks to create compiled .xnb assets (Xnb formats for each type), which are finally loaded by the ContentManager at runtime](./images/content-pipeline-workflow-full.png) | -->
-<!-- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | -->
-<!-- |                       **Figure 5-7: MonoGame Content Pipeline Workflow diagram showing the process flow from source files (Images, Audio, Fonts, Effects, Models) through the MGCB Editor to generate the Content.mgcb file, which is then processed by MonoGame.Content.Builder.Tasks to create compiled .xnb assets (Xnb formats for each type), which are finally loaded by the ContentManager at runtime**                       | -->
-<!---->
 The Content Pipeline offers significant advantages:
 
 - Assets are pre-processed and optimized for your target platform.
@@ -119,10 +115,10 @@ To load assets in your game code, MonoGame provides the [**ContentManager**](xre
 
 The key methods for asset loading are:
 
-| Method                                                                                                    | Returns | Description                                                                  |
-| --------------------------------------------------------------------------------------------------------- | ------- | ---------------------------------------------------------------------------- |
-| [**Load&lt;T&gt;(string)**](xref:Microsoft.Xna.Framework.Content.ContentManager.Load``1(System.String))   | `T`     | Loads the asset of type `T` that has been processed by the content pipeline. |
-| [**Unload**](xref:Microsoft.Xna.Framework.Content.ContentManager.Unload)                                  | `void`  | Unloads all assets that have been loaded by that content manager instance.   |
+| Method                                                                                                  | Returns | Description                                                                  |
+| ------------------------------------------------------------------------------------------------------- | ------- | ---------------------------------------------------------------------------- |
+| [**Load&lt;T&gt;(string)**](xref:Microsoft.Xna.Framework.Content.ContentManager.Load``1(System.String)) | `T`     | Loads the asset of type `T` that has been processed by the content pipeline. |
+| [**Unload**](xref:Microsoft.Xna.Framework.Content.ContentManager.Unload)                                | `void`  | Unloads all assets that have been loaded by that content manager instance.   |
 
 > [!TIP]
 > When an asset is loaded for the first time, the [**ContentManager**](xref:Microsoft.Xna.Framework.Content.ContentManager) internally caches it.  Loading the same asset again will return the cached version, avoiding extra disk reads.

@@ -37,7 +37,7 @@ The texture atlas approach means fonts are rendered as sprites, using the same [
 To use text in your game, you first need to create a SpriteFont Description (*.spritefont*) file and process it through the content pipeline. To do this, we'll use the .NET *MonoGame SpriteFont Template* (`mgsf`).
 
 > [!NOTE]
-> For more information on the `mgsf` template and creating SpriteFont Description files, see [Setting Up the Content Builder > SpriteFonts](../../../../getting_started/content_pipeline/content_builder/setup.md#spritefonts).
+> For more information on the `mgsf` template and creating SpriteFont Description files, see [Setting Up the Content Builder > SpriteFonts](../../../getting_started/content_pipeline/content_builder/setup.md#spritefonts).
 
 For example, you can create a new SpriteFont Description file by opening a terminal and running the following command:
 

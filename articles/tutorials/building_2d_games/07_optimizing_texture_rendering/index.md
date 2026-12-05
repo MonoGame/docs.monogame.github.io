@@ -38,6 +38,9 @@ In the above example:
 
 These texture swaps, while negligible in this example, can become a performance issue in a full game where you might be drawing hundreds or thousands of sprites per frame.
 
+> [!NOTE]
+> For a more detailed example of a Pong game created with MonoGame, you can look at the Bat and Ball game created in the [Getting Started with MonoGame tutorial](../../getting_started/index.md), or the [AutoPong example](https://github.com/MonoGame/MonoGame.Samples/tree/72b2024e752f9a8f19bb46f06a833c5c6cd9e218/AutoPong) in MonoGame.Samples repository.
+
 ### Attempting to Optimize Draw Order
 
 One approach to get around this could be to optimize the order of the draw calls to minimize texture swaps. For example, if we reorder the draw calls from the previous example so that both paddles are drawn first and then the ball, the number of texture swaps is reduced from two to one:
@@ -195,6 +198,8 @@ Just like the `logo.png` file you added in Chapter 05, `atlas.png` is automatica
 > [!TIP]
 > If you need a refresher on adding content using the Content Builder application, you can revisit [Chapter 05: The Content Pipeline](../05_content_pipeline/index.md).
 
+### Option 1: Define Texture Regions Directly in Code
+
 First, we will explore creating the texture atlas and defining the texture regions directly in code. Replace the contents of `Game1.cs` with the following:
 
 [!code-csharp[](./snippets/game1/textureatlas_usage.cs?highlight=5,11-15,31-47,69-76)]
@@ -223,26 +228,28 @@ Running the game now shows both sprites in the upper-left corner:
 | :----------------------------------------------------------------------------------------------------------------------------------------------: |
 |                   **Figure 7-3: The slime and bat texture regions being rendered in the upper-left corner of the game window**                   |
 
+### Option 2: Define Texture Regions from an Atlas Definition XML File
+
 While manual creation works for a few sprites, managing many regions becomes cumbersome. Now we will explore the `TextureAtlas.FromFile` method to load our atlas configuration from XML instead. Perform the following:
 
 1. In your project's _Content/Assets/images_ folder, create a new XML file named `atlas-definition.xml`.
 1. In `Builder.cs`, modify the `GetContentCollection` method with the following code:
 
-[!code-csharp[](./snippets/builder.cs#class-def?highlight=11)]
+[!code-csharp[](./snippets/builder.cs#class-def)]
 
 > [!NOTE]
 > The [**IncludeCopy**](<xref:MonoGame.Framework.Content.Pipeline.Builder.ContentCollection.IncludeCopy(System.String,System.String)>) method copies files to your project's output directory instead of building them. This is useful for file types that don't need to be decompiled or files that don't have a special importer or processor.
 > While there is an importer for XML files, we'll keep things simple for this tutorial and copy any XML files we create to the project's output directory. For more information on using XML files with the Content Builder, see [Setting Up the Content Builder > XML and Other Data Files](https://docs.monogame.net/articles/getting_started/content_pipeline/content_builder/setup.html#xml-and-other-data-files).
 
-1. Open the new `atlas-definition.xml` file in your code editor.
-2. Replace the contents of the XML file with the following:
+2. Open the new `atlas-definition.xml` file in your code editor.
+3. Replace the contents of the XML file with the following:
 
    [!code-xml[](./snippets/atlas_definition.xml)]
 
    > [!TIP]
    > Using the content pipeline to copy files ensures they are placed in the correct location alongside other game content. While there are other methods (like editing the .csproj file), this approach keeps asset management centralized.
 
-3. Update the contents of `Game1.cs` with the following code:
+4. Update the contents of `Game1.cs` with the following code:
 
    [!code-csharp[](./snippets/game1/textureatlas_xml_usage.cs?highlight=31-32)]
 

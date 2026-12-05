@@ -179,7 +179,7 @@ With your development environment setup, it is time to create your first MonoGam
 4. Next, you will be presented with a list of the available .NET project templates. Enter `MonoGame` into the prompt to filter the project templates to only show the MonoGame ones, then choose the *MonoGame Empty Game* project template.
 
    > [!NOTE]
-   > If the *MonoGame Empty Game* template is not showing up, then you skipped the step to install the template. Exit the project creation, then follow the steps in [Install the MonoGame Empty Game Template](#install-the-monogame-empty-game-template) to install the *MonoGame Empty Game* template.
+   > If the *MonoGame Empty Game* template is not showing up, then you skipped the step to install the templates. Exit the project creation, then follow the steps in [Install MonoGame Project Templates](#install-monogame-project-templates).
 
 5. After choosing the template, a dialog window will appear asking you to choose a location to save the project, this is a folder where your projects will be created by default.
 6. Next, you will be prompted to enter a name for the project. Enter the name `DungeonSlime`, which will create your project in a new folder with the same name.

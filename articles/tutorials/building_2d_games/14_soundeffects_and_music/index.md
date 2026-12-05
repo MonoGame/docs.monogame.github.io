@@ -93,7 +93,7 @@ The processors that are available for audio files are:
 - [**SongProcessor**](xref:Microsoft.Xna.Framework.Content.Pipeline.Processors.SongProcessor): Processes the audio file as a [**Song**](xref:Microsoft.Xna.Framework.Media.Song). By default, the *Content Builder* processes *.mp3*, *.ogg*, and *.wma* files as **Songs**.
 
 > [!NOTE]
-> You can configure the *Content Builder* to build specific audio files using different processors. For example, you can have certain *.wav* files be processed as **Songs** instead of **SoundEffects**. For more information on specifying audio processors, see the [Setting Up the Content Builder > Audio](../../../../getting_started/content_pipeline/content_builder/setup.md#audio) article.
+> You can configure the *Content Builder* to build specific audio files using different processors. For example, you can have certain *.wav* files be processed as **Songs** instead of **SoundEffects**. For more information on specifying audio processors, see the [Setting Up the Content Builder > Audio](../../../getting_started/content_pipeline/content_builder/setup.md#audio) article.
 
 ### Loading Sound Effects
 
