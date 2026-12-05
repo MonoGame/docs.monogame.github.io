@@ -52,6 +52,7 @@
       {
         "files": [
           "**/images/**",
+          "downloads/**",
           "**/videos/**",
           "**/files/**",
           "**/gifs/**",
