@@ -204,14 +204,26 @@ The screenshot above is from Visual Studio Code, which shows all the folders in 
 
 #### [Visual Studio 2026](#tab/visual-studio)
 
-1. In Visual Studio 2026, click the **Project** item in the toolbar.
-2. Select **Show All Files**.
+In Visual Studio 2026, locate the **Solution Explorer**. By default, this is located on the right side of the window.
+
+- If the title bar of the Solution Explorer says **Solution Explorer**, click the **Switch between solutions and available views** icon, then double-click **Folder View**.
+
+| ![Figure 2-4: The Switch between solutions icon in Visual Studio 2026.](./images/vs2026-switch-solutions.png) |
+| :-----------------------------------------------------------------------------------------------------------: |
+|                   **Figure 2-4: The Switch between solutions icon in Visual Studio 2026.**                    |
+
+- If the title bar of the Solution Explorer says **Solution Explorer - Folder View**, click the **Show All Files** icon to see all the hidden folders and files in the directory.
+
+| ![Figure 2-5: The Show All Files icon in Visual Studio 2026.](./images/vs2026-show-all-files.png) |
+| :-----------------------------------------------------------------------------------------------: |
+|                  **Figure 2-4: The Show All Files icon in Visual Studio 2026.**                   |
+
 
 ---
 
 Now that we have the project created, locate the `Platforms\DesktopGL\DungeonSlime.DesktopGL.csproj` file in the *Explorer* panel, right-click it, then choose *Debug > Start New Instance*. The project will compile and run, displaying a screen similar to the following:
 
-| ![Figure 2-4: The default MonoGame cornflower blue game window](./images/game-window.png) |
+| ![Figure 2-6: The default MonoGame cornflower blue game window](./images/game-window.png) |
 | :---------------------------------------------------------------------------------------: |
 |             **Figure 2-4: The default MonoGame cornflower blue game window**              |
 

@@ -49,7 +49,7 @@ As your library grows, you will accumulate a personal collection of well-tested 
 
 ## Adding the Class Library
 
-MonoGame offers the _MonoGame Game Library_ project template to add a new class library project that is configured with the correct MonoGame framework references. Using this template saves time and ensures compatibility with MonoGame projects.
+MonoGame offers the *MonoGame Game Library* project template to add a new class library project that is configured with the correct MonoGame framework references. Using this template saves time and ensures compatibility with MonoGame projects.
 
 To use the template to add the class library, perform the following based on which development environment you are using:
 
@@ -57,7 +57,7 @@ To use the template to add the class library, perform the following based on whi
 
 To add the class library using the MonoGame Game Library project template in Visual Studio Code, perform the following:
 
-1. Open the _Command Palette_ using `CTRL+SHIFT+P` (`CMD+SHIFT+P` on macOS).
+1. Open the *Command Palette* using `CTRL+SHIFT+P` (`CMD+SHIFT+P` on macOS).
 2. Enter `.NET New Project` and choose that command.
 3. Enter `MonoGame Game Library` as the search term, then choose that template.
 4. Name the project `MonoGameLibrary`.
@@ -67,11 +67,11 @@ To add the class library using the MonoGame Game Library project template in Vis
 > [!TIP]
 > If C# Dev Kit already has your `DungeonSlime.sln` solution loaded, it should automatically add the newly created `MonoGameLibrary` project to that solution.
 
-### [Visual Studio 2022](#tab/vs2022)
+### [Visual Studio 2026](#tab/vs2026)
 
-To add the class library using the MonoGame Game Library project template in Visual Studio 2022, perform the following:
+To add the class library using the MonoGame Game Library project template in Visual Studio 2026, perform the following:
 
-1. Right-click the _DungeonSlime_ solution in the Solution Explorer panel.
+1. Right-click the *DungeonSlime* solution in the Solution Explorer panel.
 2. Choose Add > New Project from the context menu.
 3. Enter "MonoGame Game Library" in the search box, select that template, then click Next.
 4. Name the project "MonoGameLibrary".
@@ -82,9 +82,9 @@ To add the class library using the MonoGame Game Library project template in Vis
 
 To add the class library using the MonoGame Game Library project template with the dotnet CLI, perform the following:
 
-1. Open a new Command Prompt or Terminal window in the same folder as the _DungeonSlime.sln_ solution file.
+1. Open a new Command Prompt or Terminal window in the same folder as the *DungeonSlime.sln* solution file.
 2. Enter the command `dotnet new mglib -n MonoGameLibrary` to create the project, placing it in a folder next to your game project.
-3. Enter the command `dotnet sln DungeonSlime.sln add ./MonoGameLibrary/MonoGameLibrary.csproj` to add the newly created class library project to the _DungeonSlime.sln_ solution file.
+3. Enter the command `dotnet sln DungeonSlime.sln add ./MonoGameLibrary/MonoGameLibrary.csproj` to add the newly created class library project to the *DungeonSlime.sln* solution file.
 
 ---
 
@@ -96,7 +96,7 @@ Now that the game library project has been created, a reference to it needs to b
 
 To add the game library project as a reference to the game project in Visual Studio Code:
 
-1. In the _Explorer_ panel, right-click the `DungeonSlime.DesktopGL.csproj` file.
+1. In the *Explorer* panel, right-click the `DungeonSlime.DesktopGL.csproj` file.
 2. Choose `Add Project Reference` from the context menu.
 3. Choose `MonoGameLibrary` from the available options.
 
@@ -107,32 +107,32 @@ To add the game library project as a reference to the game project in Visual Stu
 > [!TIP]
 > The project commands in VSCode are provided by the C# Dev Kit extension that was installed in [Chapter 02](../02_getting_started/index.md#install-the-c-dev-kit-extension). If you do not see C#-specific commands when right-clicking the `.csproj` file, make sure the project folder is open in VSCode and give C# Dev Kit a moment to finish loading the workspace.
 >
-> Depending on your version of the extension, you may also see related information in the _C# Project Details_ view.
+> Depending on your version of the extension, you may also see related information in the *C# Project Details* view.
 
-### [Visual Studio 2022](#tab/vs2022)
+### [Visual Studio 2026](#tab/vs2026)
 
-To add the game library project as a reference to the game project in Visual Studio 2022:
+To add the game library project as a reference to the game project in Visual Studio 2026:
 
-1. In the Solution Explorer panel, right-click the _DungeonSlime_ project.
-2. Select Add > Project Reference from the context menu.
-3. Check the box for the _MonoGameLibrary_ project.
-4. Click Ok.
+1. In the Solution Explorer panel, right-click the *DungeonSlime* project.
+2. Select **Add > Project Reference** from the context menu.
+3. Check the box for the *MonoGameLibrary* project.
+4. Click **Ok**.
 
 ### [dotnet CLI](#tab/dotnetcli)
 
 To add the game library project as a reference to the game project with the dotnet CLI:
 
-1. Open a new Command Prompt or Terminal window in the same folder as the _DungeonSlime.DesktopGL.csproj_ C# project file.
-2. Enter the command `dotnet add ./DungeonSlime.DesktopGL.csproj reference ../MonoGameLibrary/MonoGameLibrary.csproj`. This will add the _MonoGameLibrary_ reference to the _DungeonSlime_ game project.
+1. Open a new Command Prompt or Terminal window in the same folder as the `DungeonSlime.DesktopGL.csproj` C# project file.
+2. Enter the command `dotnet add ./DungeonSlime.DesktopGL.csproj reference ../MonoGameLibrary/MonoGameLibrary.csproj`. This will add the *MonoGameLibrary* reference to the *DungeonSlime* game project.
 
 ---
 
-### Clean Up
+### Clean Up Outdated MonoGame Game Library Files
 
-When using the _MonoGame Game Library_ project template, the generated project contains file similar to a standard MonoGame game project, including a _dotnet-tools.json_ manifest file, a _Content.mgcb_ file, and a `Game1.cs` file. For the purposes of this tutorial, we will not need these. To clean these up, locate the following in the _MonoGameLibrary_ project folder and delete them:
+When using the *MonoGame Game Library* project template, the generated project contains file similar to a standard MonoGame game project, including a `dotnet-tools.json` manifest file, a `Content.mgcb` file, and a `Game1.cs` file. For the purposes of this tutorial, we will not need these. To clean these up, locate the following in the `MonoGameLibrary` project folder and delete them:
 
-1. The _.config/_ folder.
-2. The _Content/_ folder
+1. The *.config/* folder.
+2. The *Content/* folder
 3. The `Game1.cs` file.
 
 > [!TIP]
