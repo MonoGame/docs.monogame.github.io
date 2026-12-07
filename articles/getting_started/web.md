@@ -91,4 +91,21 @@ The published site is in `publish/wwwroot`. Serve these files with a web server 
 
 ## Deploy your game
 
-To make your game available online, upload the **contents** of `publish/wwwroot` to a static web host. Keep the files and folders together in their existing structure, with `index.html` at the site root. The host serves these files directly; it does not need .NET installed.
+To make your game available online, upload the **contents** of `publish/wwwroot` to a static web host. Keep the files and folders together in their existing structure, with `index.html` at the site root. The host serves these files directly; it does not need .NET installed. See [Serving the Published Files](web_platform.md#serving-the-published-files) for hosting details.
+
+### GitHub Pages
+
+1. Copy the contents of `publish/wwwroot` to the root of a publishing branch in your GitHub repository, such as `gh-pages`.
+2. Add an empty `.nojekyll` file next to `index.html`. This bypasses Jekyll so GitHub Pages serves directories such as `_framework/` and `_monogame/` as published.
+3. Commit and push the publishing branch. In the repository's **Settings > Pages**, select **Deploy from a branch**, choose your publishing branch and **/(root)**, then save.
+4. After deployment finishes, select **Visit site** in the Pages settings. Keep URLs relative to the game page so assets load when the site is served under the repository name.
+
+See [GitHub Pages publishing from a branch](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#publishing-from-a-branch) and [creating a GitHub Pages site](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site#static-site-generators).
+
+### itch.io
+
+1. ZIP the contents of `publish/wwwroot`. Put `index.html` at the root of the archive, alongside `_framework/`, `_monogame/`, and the game content.
+2. Create or edit a project on itch.io. Set **Kind of Game** to **HTML Game** and upload the ZIP.
+3. Set the viewport size or choose fullscreen launch in **Embed options**. Save the project and preview the game on its itch.io page to check that it loads and fits the embedded viewport.
+
+See [Uploading HTML5 games on itch.io](https://itch.io/docs/creators/html5).
