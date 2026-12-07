@@ -25,6 +25,8 @@ items:
             href: tutorials/getting_started/06_a_basic_game/index.md
           - name: "Appendix: Going Mobile"
             href: tutorials/getting_started/appendix_going_mobile/index.md
+      - name: Build for the Web
+        href: getting_started/web.md
       - name: Content Pipeline
         href: getting_started/content_pipeline/index.md
         items:
