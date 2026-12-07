@@ -9,7 +9,7 @@ This guide walks you through creating a MonoGame Web project, publishing it, and
 > Web games can run much slower in development than they do after publishing. Use a Release publish when checking performance. See [Run and debug](#run-and-debug) for more detail.
 
 > [!IMPORTANT]
-> Publishing a web game uses Native AOT and trimming. These can affect features such as runtime reflection and dynamically generated code, including in third-party libraries. See the [PublishAot and PublishTrimmed guidance](./packaging_games.md#publishaot-and-publishtrimmed) for details.
+> Publishing a web game uses Native AOT and trimming. These can affect features such as runtime reflection and dynamically generated code, including in third-party libraries. See [Browser Performance](web_platform.md#browser-performance) for details.
 
 
 ## Requirements
@@ -43,7 +43,7 @@ dotnet build
 The template puts your game logic in shared source files and creates a separate project for each platform. Use the GL4 project for day-to-day development and C# breakpoint debugging, then publish the WebGL2 project for the browser. This gives you a conventional desktop debugging workflow while keeping WebGL2 as a target.
 
 > [!TIP]
-> If you already have a game and want to create a separate Web application project alongside it, run `dotnet new mgweb -o MyWebGame` from your solution directory. This creates a standalone project; it does not add a WebGL2 platform to your existing project or automatically share its game code.
+> If you already have a game and want to create a separate Web application project alongside it, run `dotnet new mgweb -o MyWebGame` from your solution directory. This creates a standalone project; it does not add a WebGL2 platform to your existing project or automatically share its game code. See [Content Builder setup](content_pipeline/content_builder/setup.md) for connecting a Content Builder project.
 
 ## Run and debug
 
@@ -66,7 +66,7 @@ The .NET WebAssembly SDK serves the project locally and prints the address to op
 > Browser-based C# debugging requires additional browser debugging setup; for the straightforward breakpoint workflow, use the desktop project.
 
 > [!WARNING]
-> Without AOT, .NET code runs in the browser using an IL interpreter with partial JIT support, informally known as the Jiterpreter. This can make Web games run slower, especially when they do CPU intensive work. AOT compiles the code directly to WebAssembly for faster execution, at the cost of a larger download. AOT is applied when you publish, so use a Release publish to check performance. See Microsoft's [AOT compilation documentation](https://learn.microsoft.com/en-us/aspnet/core/blazor/webassembly-build-tools-and-aot?view=aspnetcore-11.0#ahead-of-time-aot-compilation) and MonoGame's [AOT and trimming guidance](./packaging_games.md#publishaot-and-publishtrimmed) for details.
+> Without AOT, .NET code runs in the browser using an IL interpreter with partial JIT support, informally known as the Jiterpreter. This can make Web games run slower, especially when they do CPU intensive work. AOT compiles the code directly to WebAssembly for faster execution, at the cost of a larger download. The Web project template applies AOT during a Release publish. Use the published output to check performance. See Microsoft's [AOT compilation documentation](https://learn.microsoft.com/en-us/aspnet/core/blazor/webassembly-build-tools-and-aot?view=aspnetcore-11.0#ahead-of-time-aot-compilation) and MonoGame's [browser performance guidance](web_platform.md#browser-performance) for details.
 
 ## Publish and Preview
 
