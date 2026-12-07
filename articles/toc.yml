@@ -27,6 +27,9 @@ items:
             href: tutorials/getting_started/appendix_going_mobile/index.md
       - name: Build for the Web
         href: getting_started/web.md
+        items:
+          - name: Web Platform
+            href: getting_started/web_platform.md
       - name: Content Pipeline
         href: getting_started/content_pipeline/index.md
         items:
