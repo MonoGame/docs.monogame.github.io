@@ -43,7 +43,7 @@ dotnet build
 The template puts your game logic in shared source files and creates a separate project for each platform. Use the GL4 project for day-to-day development and C# breakpoint debugging, then publish the WebGL2 project for the browser. This gives you a conventional desktop debugging workflow while keeping WebGL2 as a target.
 
 > [!TIP]
-> If you already have a game and want to create a separate Web application project alongside it, run `dotnet new mgweb -o MyWebGame` from your solution directory. This creates a standalone project; it does not add a WebGL2 platform to your existing project or automatically share its game code. See [Build and load content](web_platform.md#build-and-load-content) for connecting a Content Builder project.
+> If you already have a game and want to create a separate Web application project alongside it, run `dotnet new mgweb -o MyWebGame` from your solution directory. This creates a standalone project; it does not add a WebGL2 platform to your existing project or automatically share its game code.
 
 ## Run and debug
 
@@ -91,4 +91,4 @@ The published site is in `publish/wwwroot`. Serve these files with a web server 
 
 ## Deploy your game
 
-To make your game available online, upload the **contents** of `publish/wwwroot` to a static web host. Keep the files and folders together in their existing structure, with `index.html` at the site root. The host serves these files directly; it does not need .NET installed. See [Deploy the published files](web_platform.md#deploy-the-published-files) for hosting details.
+To make your game available online, upload the **contents** of `publish/wwwroot` to a static web host. Keep the files and folders together in their existing structure, with `index.html` at the site root. The host serves these files directly; it does not need .NET installed.
