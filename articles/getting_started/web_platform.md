@@ -50,6 +50,8 @@ The `root` and `canvas` options identify the page elements that the browser host
 
 ## Canvas and Rendering
 
+MonoGame renders to an HTML canvas when running in a browser. This section describes how canvas dimensions, display scaling, and rendering behavior are managed.
+
 ### Canvas Dimensions
 
 A browser canvas has two independent sizes:
@@ -362,6 +364,8 @@ The Web project template enables managed ahead-of-time (AOT) compilation for Rel
 > Publishing also trims managed code. Types used only through reflection, such as a custom content reader, may need to be preserved explicitly. For details, see [AOT and trimming guidance](./packaging_games.md#publishaot-and-publishtrimmed).
 
 ## Deploying a Web Game
+
+A published MonoGame Web game is a static site. You can serve it on its own or embed it in another page. The host controls how the browser receives and caches the game files, and the embedding page controls which browser features are available.
 
 ### Serving the Published Files
 
