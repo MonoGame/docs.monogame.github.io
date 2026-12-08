@@ -204,7 +204,10 @@ Because every file in the startup manifest is downloaded before the game starts,
 
 ### Asset Packs
 
-An asset pack is a group of files staged only when the game requests it. For example, a game can stage the assets for level 10 when the player is about to enter that level.
+An asset pack is a named group of files listed in its own manifest. The browser fetches and stages those files only when the game requests the pack. Asset packs are optional. Assigning files to a pack moves them out of the startup manifest, which can reduce the initial load time.
+
+> [!TIP]
+> Measure startup time in the published Release build moving assets into packs.
 
 To create a pack, add a `MonoGameAsset` item to the Web project's `.csproj` file for each file, and give every item the same `AssetPack` name.  The following example creates a pack named `level-10`:
 
