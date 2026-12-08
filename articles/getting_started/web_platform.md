@@ -292,55 +292,9 @@ Requests for the same pack share the in-progress staging work. After a successfu
 
 ## Browser Storage
 
-Save data written through `StorageDevice` and `StorageContainer` is stored in the browser's [`localStorage`](https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API). Each container is identified by the storage title, an optional player index, and the container name.
+Use the standard MonoGame storage APIs to save and load game data on Web. For examples of opening a container, writing a save, and reading it back, see [Saving game data](saving_game_data.md).
 
-`localStorage` is scoped to the page's origin: its scheme, host, and port. Other games and applications served from the same origin share the same storage quota, and they can read and overwrite the same containers if they use the same identifiers. When the player clears the site's data, the saves are deleted.
-
-Changes to a container are held in memory until you call `StorageContainer.Commit()`, which writes the whole container to browser storage, replacing the previous version. Disposing a container discards any uncommitted changes.
-
-The following example saves the highest level the player has unlocked and reads it back the next time the game starts:
-
-```csharp
-using System.IO;
-using Microsoft.Xna.Framework.Storage;
-
-public static void SaveUnlockedLevel(int level)
-{
-    using StorageDevice device = new StorageDevice("MyGame");
-    using StorageContainer? container = device.OpenContainer("Progress", requiredFreeBytes: 1024);
-
-    if (container == null)
-    {
-        return;
-    }
-
-    using (BinaryWriter writer = new BinaryWriter(container.CreateFile("unlocked-level.dat")))
-    {
-        writer.Write(level);
-    }
-
-    container.Commit();
-}
-
-public static int? LoadUnlockedLevel()
-{
-    using StorageDevice device = new StorageDevice("MyGame");
-    using StorageContainer? container = device.OpenContainer("Progress", requiredFreeBytes: 1024);
-
-    if (container == null || !container.FileExists("unlocked-level.dat"))
-    {
-        return null;
-    }
-
-    using BinaryReader reader = new BinaryReader(container.OpenFile("unlocked-level.dat", FileMode.Open));
-    return reader.BaseStream.Length == sizeof(int) ? reader.ReadInt32() : null;
-}
-```
-
-In this example, `LoadUnlockedLevel()` checks `StorageContainer.FileExists()` before opening the save. If there is no save yet, the example returns `null`. Opening a missing file with `FileMode.Open` throws `FileNotFoundException`.
-
-> [!NOTE]
-> The `BinaryWriter` is declared in a `using` block, so it is disposed, closing the file stream, before `Commit()` is called. Close all write streams before calling `Commit()`.
+On Web, save containers are stored in the browser's [`localStorage`](https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API). Each container is identified by the storage title, optional player index, and container name. Storage is scoped to the page's origin (scheme, host, and port). Games served from different paths on the same origin share the storage quota and can access the same containers if they use the same identifiers. Clearing the site's data removes those saves.
 
 Keep containers small. On the web, `StorageDevice.TotalSpace` reports an assumed capacity of 5 MiB, and `StorageDevice.FreeSpace` estimates the space that remains after accounting for every `localStorage` entry on the origin.
 
@@ -349,7 +303,6 @@ Keep containers small. On the web, `StorageDevice.TotalSpace` reports an assumed
 
 > [!IMPORTANT]
 > The browser can deny storage access or reject a commit when the quota is reached. If a commit fails, the previous save is preserved and the error is logged to the browser console.
-
 
 ## Browser Performance
 
