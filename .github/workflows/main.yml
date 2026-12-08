@@ -29,13 +29,12 @@ jobs:
         with:
           submodules: recursive
 
+        # 8.0 runs DocFX and builds MonoGame, 10.0 runs the single file tool in tools.
       - name: Setup .NET SDK
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: |
-            # 8.0 runs DocFX and builds MonoGame.
             8.0.x
-            #  10.0 runs the single file tool in tools/.
             10.0.x
 
       - name: Setup Premake5
