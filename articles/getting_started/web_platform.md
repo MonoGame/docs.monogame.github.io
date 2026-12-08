@@ -5,7 +5,8 @@ description: Browser platform behavior for MonoGame WebGL2 games.
 
 This article describes how MonoGame games behave when they run in a web browser on the WebGL2 platform. It covers the host page, canvas sizing, input, audio, content delivery, save data, performance, deployment, and troubleshooting.
 
-To get started, use the MonoGame Empty Game template to create a WebGL2 project, then run it locally with `dotnet run`. The browser must support WebAssembly and WebGL2. See [Create a Web project](web.md#create-a-web-project), [Run and debug](web.md#run-and-debug), and [Requirements](web.md#requirements).
+> [!TIP]
+> **Quickstart.** To try MonoGame in a browser, [create a WebGL2 project](web.md#create-a-web-project) with the MonoGame Empty Game template and [run it locally](web.md#run-and-debug). Check the [requirements](web.md#requirements) if you are setting up your environment.
 
 ## The `index.html` Page
 
