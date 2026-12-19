@@ -339,7 +339,7 @@ The `InputManager` class needs properties to access each type of input device. A
 [!code-csharp[](./snippets/inputmanager.cs#properties)]
 
 > [!NOTE]
-> The `GamePads` property is an array because MonoGame supports up to four gamepads simultaneously. Each gamepad is associated with a PlayerIndex (0-3).
+> The `GamePads` property is an array because MonoGame supports up to eight gamepads simultaneously. Each gamepad is associated with a PlayerIndex (0-7).
 
 ### InputManager Constructor
 
