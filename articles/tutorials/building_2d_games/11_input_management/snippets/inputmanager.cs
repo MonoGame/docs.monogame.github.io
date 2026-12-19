@@ -33,8 +33,8 @@ public class InputManager { }
         Keyboard = new KeyboardInfo();
         Mouse = new MouseInfo();
 
-        GamePads = new GamePadInfo[4];
-        for (int i = 0; i < 4; i++)
+        GamePads = new GamePadInfo[8];
+        for (int i = 0; i < 8; i++)
         {
             GamePads[i] = new GamePadInfo((PlayerIndex)i);
         }
@@ -51,7 +51,7 @@ public class InputManager { }
         Keyboard.Update();
         Mouse.Update();
 
-        for (int i = 0; i < 4; i++)
+        for (int i = 0; i < 8; i++)
         {
             GamePads[i].Update(gameTime);
         }
