@@ -155,7 +155,7 @@ These are [the official samples](https://github.com/MonoGame/MonoGame.Samples):
                     <div class="mg-card-body d-flex flex-column h-100">
                         <div class="mg-card-title"><i class="bi bi-rocket-takeoff"></i> AllegianceCore</div>
                         <p>
-                            The repository for "AllegianceCore", a C# port of Microsoft's 3D space combat game "Allegiance" (2000) for Windows, macOS, and Linux, with multiplayer, a dedicated server, and offline play against bots.
+                            The repository for "AllegianceCore", a C# port of Microsoft's 3D space combat game "Allegiance" (2000) for Windows, macOS, and Linux, with multiplayer, a dedicated server, and offline play against bots. The same game code also runs in a web browser, built on MonoGame's WebGL preview.
                         </p>
                         <p class="mt-auto">Click to browse the AllegianceCore Source</p>
                     </div>
